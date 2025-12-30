@@ -1,0 +1,245 @@
+
+:root {
+    --primary-color: #007A4D;
+    --primary-hover-color: #005F3C;
+    --correct-color: #28a745;
+    --incorrect-color: #dc3545;
+    --light-bg-color: #F5FAF8;
+    --card-bg-color: #ffffff;
+    --text-color: #333;
+    --light-text-color: #666;
+    --border-color: #d0e0d8;
+    --ai-badge-color: #E60000;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background-color: var(--light-bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 1rem;
+}
+
+#root {
+    width: 100%;
+    max-width: 600px;
+}
+
+.quiz-container {
+    background-color: var(--card-bg-color);
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    transition: all 0.3s ease-in-out;
+}
+
+.ai-badge {
+    color: var(--ai-badge-color);
+    font-weight: bold;
+    font-size: 2.4rem;
+    margin-bottom: 0.2rem;
+    letter-spacing: 1px;
+}
+
+h1 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    font-size: 1.8rem;
+}
+
+.level-indicator {
+    color: var(--light-text-color);
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+    background: #e9f2ee;
+    display: inline-block;
+    padding: 4px 16px;
+    border-radius: 20px;
+}
+
+.question-text {
+    font-size: 1.4rem;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+    font-weight: 700;
+}
+
+.options-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+}
+
+.options-grid.two-cols {
+    grid-template-columns: 1fr 1fr;
+}
+
+.option-btn {
+    background-color: transparent;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.2rem;
+    width: 100%;
+    font-size: 1.1rem;
+    font-family: 'Noto Sans TC', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60px;
+}
+
+.options-grid:not(.two-cols) .option-btn {
+    text-align: left;
+    justify-content: flex-start;
+}
+
+.option-btn:not(:disabled):hover {
+    border-color: var(--primary-color);
+    background-color: #f0f7f4;
+    transform: translateY(-2px);
+}
+
+.option-btn:disabled {
+    cursor: not-allowed;
+}
+
+.option-btn.correct {
+    background-color: var(--correct-color);
+    border-color: var(--correct-color);
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(40, 167, 69, 0.3);
+}
+
+.option-btn.incorrect {
+    background-color: var(--incorrect-color);
+    border-color: var(--incorrect-color);
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(220, 53, 69, 0.3);
+}
+
+.feedback-container {
+    margin-top: 1.5rem;
+    min-height: 8rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.feedback-message {
+    font-size: 1.6rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.feedback-message.correct-text {
+    color: var(--correct-color);
+}
+
+.feedback-message.incorrect-text {
+    color: var(--incorrect-color);
+}
+
+.explanation-text {
+    color: var(--light-text-color);
+    line-height: 1.5;
+    background: #f8f9fa;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 1rem;
+    width: 100%;
+}
+
+.logo-img {
+    max-width: 180px;
+    height: auto;
+    margin-bottom: 1.5rem;
+}
+
+.home-screen p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-color);
+    margin-bottom: 1.2rem;
+}
+
+.start-btn {
+    background-color: var(--primary-color);
+    border: none;
+    border-radius: 30px;
+    padding: 1rem 3rem;
+    color: white;
+    font-size: 1.3rem;
+    font-weight: bold;
+    font-family: 'Noto Sans TC', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+    box-shadow: 0 4px 15px rgba(0, 122, 77, 0.3);
+}
+
+.start-btn:hover {
+    background-color: var(--primary-hover-color);
+    transform: scale(1.05);
+}
+
+.completion-screen h2 {
+    font-size: 1.8rem;
+    color: var(--correct-color);
+    margin-bottom: 1.5rem;
+}
+
+.trophy-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.restart-btn {
+    background-color: var(--primary-color);
+    border: none;
+    border-radius: 30px;
+    padding: 0.8rem 2rem;
+    color: white;
+    font-size: 1.1rem;
+    font-family: 'Noto Sans TC', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 2rem;
+    font-weight: bold;
+}
+
+.restart-btn:hover {
+    background-color: var(--primary-hover-color);
+    transform: scale(1.05);
+}
+
+.designer-credit {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: #aaa;
+    border-top: 1px solid #eee;
+    padding-top: 1rem;
+}
+
+@media (max-width: 480px) {
+    .options-grid.two-cols {
+        grid-template-columns: 1fr;
+    }
+}
